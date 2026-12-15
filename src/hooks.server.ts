@@ -23,5 +23,12 @@ export const handle: Handle = async ({ event, resolve }) => {
   }
 
   event.locals.user = getUserFromSession(event.cookies.get("session"));
+
+  const isAdminPath = event.url.pathname.startsWith("/admin");
+  if (isAdminPath && !event.locals.user) {
+    if(isSafeNavigation) throw redirect(303, "/login");
+    else return new Response("Not logged in", { status: 401 });
+  }
+
   return resolve(event);
 };
