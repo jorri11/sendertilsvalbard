@@ -21,6 +21,12 @@ You can also seed an admin explicitly:
 ADMIN_EMAIL=admin@example.com ADMIN_PASSWORD='replace-me' pnpm seed
 ```
 
+## Adding admins
+
+People can ask to become admin at `/admin-interest`. A superuser approves the request under **Backoffice → Admins**, which creates a one-time code (valid for 7 days). Copy the code, or the ready-made email text, and send it to the new admin. They log in at `/login` with their email and the code as the password, and are then asked to choose their own password. The code stops working once it has been used.
+
+A superuser can also invite someone directly by filling in only the email in the **Ny admin** form. Open invites can be given a new code or withdrawn. Only a hash of each code is stored, so a lost code cannot be shown again: make a new one instead.
+
 ## Schema workflow
 
 When you change the database shape, update the table definitions in `src/lib/server/db/schema.ts` first. If you remove a column or rename a property, also remove or update every code path that still reads it.

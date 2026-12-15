@@ -6,6 +6,7 @@ import Database from 'better-sqlite3';
 import { mkdirSync } from 'node:fs';
 import { dirname, resolve } from 'node:path';
 import {
+	adminInvites,
 	adminRequests,
 	companies,
 	pageviews,
@@ -18,6 +19,7 @@ export type Company = typeof companies.$inferSelect;
 export type Submission = typeof submissions.$inferSelect;
 export type User = typeof users.$inferSelect;
 export type AdminRequest = typeof adminRequests.$inferSelect;
+export type AdminInvite = typeof adminInvites.$inferSelect;
 export type Pageview = typeof pageviews.$inferSelect;
 export type PendingSubmission = Submission & {
 	current_company_name: string | null;
@@ -58,7 +60,7 @@ const client = new Database(dbPath);
 client.pragma('journal_mode = WAL');
 client.pragma('foreign_keys = ON');
 
-export const db = drizzle(client, { schema: { adminRequests, companies, pageviews, sessions, submissions, users } });
+export const db = drizzle(client, { schema: { adminInvites, adminRequests, companies, pageviews, sessions, submissions, users } });
 
 let migrationsApplied = false;
 
@@ -371,10 +373,6 @@ export function countPendingAdminRequests(): number {
 
 export function createAdminRequest(email: string, message: string): void {
 	db.insert(adminRequests).values({ email, message }).run();
-}
-
-export function markAdminRequestApproved(id: number): void {
-	db.update(adminRequests).set({ status: 'approved' }).where(eq(adminRequests.id, id)).run();
 }
 
 export function markAdminRequestDenied(id: number): void {

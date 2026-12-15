@@ -57,6 +57,17 @@ export const adminRequests = sqliteTable('admin_requests', {
 	created_at: text('created_at').notNull().default(sql`CURRENT_TIMESTAMP`)
 });
 
+export const adminInvites = sqliteTable('admin_invites', {
+	id: integer('id').primaryKey({ autoIncrement: true }),
+	email: text('email').notNull(),
+	code_hash: text('code_hash').notNull().unique(),
+	admin_request_id: integer('admin_request_id').references(() => adminRequests.id, { onDelete: 'set null' }),
+	created_by: integer('created_by').references(() => users.id, { onDelete: 'set null' }),
+	expires_at: text('expires_at').notNull(),
+	used_at: text('used_at'),
+	created_at: text('created_at').notNull().default(sql`CURRENT_TIMESTAMP`)
+});
+
 export const pageviews = sqliteTable('pageviews', {
 	id: integer('id').primaryKey({ autoIncrement: true }),
 	date: text('date').notNull(),
