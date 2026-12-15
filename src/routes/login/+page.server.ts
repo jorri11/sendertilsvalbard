@@ -1,4 +1,4 @@
-import { createSession, deleteSession, verifyPassword } from '$lib/server/auth';
+import { createSession, deleteSession, findValidInvite, normalizeInviteCode, verifyPassword } from '$lib/server/auth';
 import { getUserByEmail } from '$lib/server/db';
 import { fail, redirect } from '@sveltejs/kit';
 import type { Actions, PageServerLoad } from './$types';
@@ -14,8 +14,23 @@ export const actions: Actions = {
     const password = String(form.get('password') ?? '');
     const user = getUserByEmail(email);
 
+    if (!user) {
+      // New admins sign in the first time with the one-time code they were sent.
+      const invite = findValidInvite(password, email);
+      if (invite) {
+        cookies.set('invite', normalizeInviteCode(password), {
+          path: '/set-password',
+          httpOnly: true,
+          sameSite: 'lax',
+          secure: process.env.NODE_ENV === 'production',
+          maxAge: 60 * 30
+        });
+        redirect(303, '/set-password');
+      }
+    }
+
     if (!user || !verifyPassword(password, user.password_hash)) {
-      return fail(400, { message: 'Feil e-post eller passord.', email });
+      return fail(400, { message: 'Feil e-post, passord eller kode.', email });
     }
 
     const session = createSession(user.id);

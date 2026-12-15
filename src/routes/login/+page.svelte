@@ -21,7 +21,8 @@
     </label>
     <label class="grid gap-2">
       <span class="font-bold text-ice">Passord</span>
-      <input class="rounded border border-white/10 bg-white/10 px-4 py-3 outline-none focus:border-aurora" name="password" type="password" required />
+      <input class="rounded border border-white/10 bg-white/10 px-4 py-3 outline-none focus:border-aurora" name="password" type="password" autocomplete="current-password" required />
+      <span class="text-sm text-ice/60">Ny admin? Skriv inn engangskoden du har fått på e-post, så kan du lage ditt eget passord.</span>
     </label>
     <button class="rounded bg-aurora px-5 py-3 font-black text-polar hover:bg-ice">Logg inn</button>
   </form>
