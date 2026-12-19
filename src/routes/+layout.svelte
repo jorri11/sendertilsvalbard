@@ -9,7 +9,7 @@
 <svelte:head>
   <script
     defer
-    data-site="oeyPRiKX"
+    data-site-id="oeyPRiKX"
     src="https://hyttebok.sneisen.tech/js/script.js"
   ></script>
 </svelte:head>
