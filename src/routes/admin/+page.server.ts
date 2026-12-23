@@ -6,8 +6,8 @@ import {
 	markSubmissionApproved,
 	markSubmissionRejected,
 	upsertCompanyFromForm
-} from '$lib/server/db';
-import { selectedCategories } from '$lib/categories';
+} from '#lib/server/db.ts';
+import { selectedCategories } from '#lib/categories.ts';
 import { fail, redirect } from '@sveltejs/kit';
 import type { Actions, PageServerLoad } from './$types';
 

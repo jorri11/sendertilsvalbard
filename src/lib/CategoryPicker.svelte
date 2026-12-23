@@ -1,5 +1,5 @@
 <script>
-  import { companyCategories, selectedCategories } from '$lib/categories';
+  import { companyCategories, selectedCategories } from '#lib/categories.ts';
 
   let { value = '', legend = 'Kategorier (valgfritt)' } = $props();
   let selected = $derived(new Set(selectedCategories(value)));

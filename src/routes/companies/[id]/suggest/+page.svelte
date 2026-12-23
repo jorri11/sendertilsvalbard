@@ -1,5 +1,5 @@
 <script>
-  import CategoryPicker from '$lib/CategoryPicker.svelte';
+  import CategoryPicker from '#lib/CategoryPicker.svelte';
 
   let { data, form } = $props();
 </script>

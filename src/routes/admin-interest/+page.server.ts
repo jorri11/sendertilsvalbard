@@ -1,4 +1,4 @@
-import { createAdminRequest } from '$lib/server/db';
+import { createAdminRequest } from '#lib/server/db.ts';
 import { fail } from '@sveltejs/kit';
 import type { Actions } from './$types';
 

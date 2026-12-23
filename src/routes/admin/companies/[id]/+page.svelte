@@ -1,5 +1,5 @@
 <script lang="ts">
-  import CompanyForm from '$lib/CompanyForm.svelte';
+  import CompanyForm from '#lib/CompanyForm.svelte';
 
   let { data, form } = $props();
 

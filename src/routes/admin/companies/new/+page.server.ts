@@ -1,4 +1,4 @@
-import { upsertCompanyFromForm } from '$lib/server/db';
+import { upsertCompanyFromForm } from '#lib/server/db.ts';
 import { fail, redirect } from '@sveltejs/kit';
 import type { Actions } from './$types';
 

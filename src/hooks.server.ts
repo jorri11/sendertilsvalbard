@@ -1,5 +1,5 @@
-import { bootstrapAdminUser, getUserFromSession } from "$lib/server/auth";
-import { migrateDatabase } from "$lib/server/db";
+import { bootstrapAdminUser, getUserFromSession } from "#lib/server/auth.ts";
+import { migrateDatabase } from "#lib/server/db.ts";
 import { redirect, type Handle } from "@sveltejs/kit";
 
 let bootstrapComplete = false;

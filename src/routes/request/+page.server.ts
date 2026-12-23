@@ -1,4 +1,4 @@
-import { createSubmissionFromForm } from '$lib/server/db';
+import { createSubmissionFromForm } from '#lib/server/db.ts';
 import { fail } from '@sveltejs/kit';
 import type { Actions } from './$types';
 

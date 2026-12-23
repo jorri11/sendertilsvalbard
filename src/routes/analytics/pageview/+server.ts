@@ -1,4 +1,4 @@
-import { recordPageview } from '$lib/server/db';
+import { recordPageview } from '#lib/server/db.ts';
 import { json, type RequestHandler } from '@sveltejs/kit';
 
 const IGNORED_PREFIXES = [
