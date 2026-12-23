@@ -1,5 +1,5 @@
-import { createSession, deleteSession, findValidInvite, normalizeInviteCode, verifyPassword } from '$lib/server/auth';
-import { getUserByEmail } from '$lib/server/db';
+import { createSession, deleteSession, findValidInvite, normalizeInviteCode, verifyPassword } from '#lib/server/auth.ts';
+import { getUserByEmail } from '#lib/server/db.ts';
 import { fail, redirect } from '@sveltejs/kit';
 import type { Actions, PageServerLoad } from './$types';
 

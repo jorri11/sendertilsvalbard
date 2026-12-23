@@ -1,4 +1,4 @@
-import { normalizeCategories } from '$lib/categories';
+import { normalizeCategories } from '#lib/categories.ts';
 import { and, asc, desc, eq, gte, isNotNull, like, ne, sql } from 'drizzle-orm';
 import { drizzle } from 'drizzle-orm/better-sqlite3';
 import { migrate } from 'drizzle-orm/better-sqlite3/migrator';

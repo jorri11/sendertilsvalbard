@@ -1,5 +1,5 @@
 <script>
-  import PageviewTracker from "$lib/PageviewTracker.svelte";
+  import PageviewTracker from "#lib/PageviewTracker.svelte";
   import "../app.css";
 
   let { children, data } = $props();

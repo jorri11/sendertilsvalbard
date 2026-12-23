@@ -157,7 +157,7 @@ Koden virker én gang og utløper ${expires}.`;
     </p>
     <div class="mt-5 grid gap-3">
       {#each data.invites as invite (invite.id)}
-        {@const expired = new Date(invite.expires_at) < new Date()}
+        {const expired = $derived(new Date(invite.expires_at) < new Date())}
         <div
           class="flex flex-col gap-3 rounded border border-white/10 bg-white/[0.04] p-4 sm:flex-row sm:items-center sm:justify-between"
         >

@@ -190,7 +190,7 @@
                 {submission.submission_type === 'change_request' ? `Endring av ${submission.current_company_name ?? 'eksisterende firma'}` : 'Nytt firma'}
               </p>
               {#if submission.submission_type === 'change_request'}
-                {@const changeRows = getChangeRows(submission)}
+                {const changeRows = $derived(getChangeRows(submission))}
                 <div class="mt-4 rounded border border-white/10 bg-white/[0.03] p-4">
                   <div class="flex flex-wrap items-center justify-between gap-2">
                     <p class="text-sm font-bold text-ice">Endringer</p>

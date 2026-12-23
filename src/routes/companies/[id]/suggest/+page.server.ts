@@ -1,4 +1,4 @@
-import { createSubmissionFromForm, getPublishedCompanyById } from '$lib/server/db';
+import { createSubmissionFromForm, getPublishedCompanyById } from '#lib/server/db.ts';
 import { error, fail } from '@sveltejs/kit';
 import type { Actions, PageServerLoad } from './$types';
 

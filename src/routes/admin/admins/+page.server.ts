@@ -5,14 +5,14 @@ import {
   listPendingInvites,
   minPasswordLength,
   revokeInvite
-} from '$lib/server/auth';
+} from '#lib/server/auth.ts';
 import {
   getPendingAdminRequest,
   getUserByEmail,
   listPendingAdminRequests,
   listUsers,
   markAdminRequestDenied
-} from '$lib/server/db';
+} from '#lib/server/db.ts';
 import { error, fail } from '@sveltejs/kit';
 import type { Actions, PageServerLoad } from './$types';
 

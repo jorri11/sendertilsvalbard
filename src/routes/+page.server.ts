@@ -1,4 +1,4 @@
-import { companyCategories, listCompanies } from '$lib/server/db';
+import { companyCategories, listCompanies } from '#lib/server/db.ts';
 import type { PageServerLoad } from './$types';
 
 export const load: PageServerLoad = ({ url }) => {

@@ -1,5 +1,5 @@
 <script lang="ts">
-	import { browser } from '$app/environment';
+	import { browser } from '$app/env';
 	import { afterNavigate } from '$app/navigation';
 
 	const IGNORED_PREFIXES = ['/admin', '/login', '/analytics', '/_app', '/.well-known'];
@@ -35,7 +35,8 @@
 		});
 	}
 
-	afterNavigate(({ from, to }) => {
+	afterNavigate(({ from, to, shallow, type }) => {
+		if (shallow && type === 'goto') return;
 		if (!browser || !to?.url) return;
 
 		sendPageview(to.url.pathname, from?.url.href ?? document.referrer);
