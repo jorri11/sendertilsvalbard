@@ -35,7 +35,8 @@
 		});
 	}
 
-	afterNavigate(({ from, to }) => {
+	afterNavigate(({ from, to, shallow, type }) => {
+		if (shallow && type === 'goto') return;
 		if (!browser || !to?.url) return;
 
 		sendPageview(to.url.pathname, from?.url.href ?? document.referrer);
