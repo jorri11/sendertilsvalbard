@@ -17,7 +17,7 @@
     "db:studio": "drizzle-kit studio"
   },
   "dependencies": {
-    "@sveltejs/adapter-node": "^5.2.13",
+    "@sveltejs/adapter-node": "^5.5.8",
     "@sveltejs/kit": "^2.22.0",
     "better-sqlite3": "^12.10.0",
     "svelte": "^5.63.0"
