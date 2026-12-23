@@ -8,13 +8,14 @@ let bootstrapComplete = false;
 export const handle: Handle = async ({ event, resolve }) => {
   const host = event.request.headers.get("host")?.split(":")[0].toLowerCase();
   const isBareDomain = host === "sendertilsvalbard.no";
-  const isSafeNavigation = event.request.method === "GET" || event.request.method === "HEAD";
+  const isSafeNavigation =
+    event.request.method === "GET" || event.request.method === "HEAD";
 
   if (isBareDomain && isSafeNavigation) {
     const url = new URL(event.url);
     url.protocol = "https:";
     url.hostname = "www.sendertilsvalbard.no";
-    throw redirect(308, url);
+    throw redirect(308, url, { external: true });
   }
 
   if (!bootstrapComplete) {
@@ -27,7 +28,7 @@ export const handle: Handle = async ({ event, resolve }) => {
 
   const isAdminPath = event.url.pathname.startsWith("/admin");
   if (isAdminPath && !event.locals.user) {
-    if(isSafeNavigation) throw redirect(303, "/login");
+    if (isSafeNavigation) throw redirect(303, "/login");
     else return new Response("Not logged in", { status: 401 });
   }
 
